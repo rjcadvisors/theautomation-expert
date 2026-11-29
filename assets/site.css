@@ -77,8 +77,15 @@ nav {
   color: var(--text-dim);
   text-decoration: none;
   transition: color 0.2s;
+  white-space: nowrap;
 }
 .nav-links a:hover { color: var(--accent); }
+.nav-brand { white-space: nowrap; }
+@media (max-width: 1180px) {
+  nav { padding: 16px 28px; }
+  .nav-links { gap: 20px; }
+  .nav-links a { font-size: 10px; letter-spacing: 0.08em; }
+}
 
 #hero {
   min-height: 100vh;
@@ -596,9 +603,9 @@ footer {
 .reveal.visible { opacity: 1; transform: none; }
 
 @media (max-width: 768px) {
-  nav { padding: 16px 24px; }
-  .nav-links { display: none; }
-  #hero { padding: 100px 24px 60px; }
+  nav { padding: 12px 24px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .nav-links { gap: 20px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  #hero { padding: 130px 24px 60px; }
   #ppt { padding: 60px 24px; }
   .ppt-inner { grid-template-columns: 1fr; gap: 2px; }
   #philosophy, #tools, #nbt, footer { padding-left: 24px; padding-right: 24px; }
