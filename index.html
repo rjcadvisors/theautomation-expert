@@ -90,6 +90,8 @@ nav {
 }
 .nav-links a:hover { color: var(--accent); }
 .nav-brand { white-space: nowrap; }
+.nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 9px; background: none; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
+.nav-toggle span { display: block; height: 2px; background: var(--accent); }
 @media (max-width: 1180px) {
   nav { padding: 16px 28px; }
   .nav-links { gap: 20px; }
@@ -612,9 +614,13 @@ footer {
 .reveal.visible { opacity: 1; transform: none; }
 
 @media (max-width: 768px) {
-  nav { padding: 12px 24px; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .nav-links { gap: 20px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
-  #hero { padding: 130px 24px 60px; }
+  nav { padding: 14px 24px; flex-wrap: wrap; }
+  .nav-toggle { display: flex; }
+  .nav-links { display: none; flex-direction: column; gap: 0; width: 100%; padding-top: 10px; }
+  nav.open .nav-links { display: flex; }
+  .nav-links li { border-top: 1px solid var(--border); }
+  .nav-links a { display: block; padding: 14px 2px; font-size: 12px; }
+  #hero { padding: 100px 24px 60px; }
   #ppt { padding: 60px 24px; }
   .ppt-inner { grid-template-columns: 1fr; gap: 2px; }
   #philosophy, #tools, #nbt, footer { padding-left: 24px; padding-right: 24px; }
@@ -653,7 +659,8 @@ footer {
 
 <nav>
   <a href="#" class="nav-brand">The Automation Expert</a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+  <ul class="nav-links" onclick="if(event.target.closest('a')){this.closest('nav').classList.remove('open')}">
     <li><a href="#philosophy">Philosophy</a></li>
     <li><a href="#tools">Tools</a></li>
     <li><a href="#nbt">Research</a></li>

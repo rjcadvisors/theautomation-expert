@@ -28,7 +28,8 @@
 
 <nav>
   <a href="/" class="nav-brand">The Automation Expert</a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+  <ul class="nav-links" onclick="if(event.target.closest('a')){this.closest('nav').classList.remove('open')}">
     <li><a href="/#philosophy">Philosophy</a></li>
     <li><a href="/#tools">Tools</a></li>
     <li><a href="/#nbt">Research</a></li>
