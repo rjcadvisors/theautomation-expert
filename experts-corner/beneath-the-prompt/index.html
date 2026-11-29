@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beneath the Prompt: What Is Your Test Allowed to Change During a Run? | The Automation Expert</title>
+<meta name="description" content="What is the tool allowed to change during a run, and what evidence does it leave when it does?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.page { padding: 150px 48px 100px; background: linear-gradient(180deg, var(--forest-dark) 0%, #0a1a0f 100%); min-height: 70vh; }
+.page-inner { max-width: 720px; margin: 0 auto; }
+.crumb { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; }
+.crumb a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.3); padding-bottom: 2px; }
+.crumb a:hover { color: var(--cream); border-color: var(--cream); }
+.essay h1 { font-family: var(--display); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.2; color: var(--cream); margin-bottom: 36px; }
+.essay h2 { font-family: var(--display); font-size: 25px; line-height: 1.3; color: var(--cream); margin: 48px 0 16px; }
+.essay p { font-family: var(--serif); font-size: 17px; line-height: 1.8; color: var(--text); margin-bottom: 22px; }
+.essay p strong { color: var(--cream); }
+.essay blockquote { border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; margin: 8px 0 26px; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.7; color: var(--cream-dim); }
+.essay code { font-family: var(--mono); font-size: 0.88em; color: var(--accent); background: rgba(200,168,75,0.08); padding: 1px 5px; border-radius: 3px; }
+.post-rating { display: flex; gap: 1rem; margin: 56px 0 0; }
+.vote-btn { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 1rem; font-family: var(--mono); font-size: 14px; color: var(--cream-dim); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.vote-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.vote-btn:disabled { opacity: 0.6; cursor: default; }
+.reply-box { margin-top: 28px; padding: 28px 28px 24px; border: 1px solid var(--border-card); border-radius: 6px; background: var(--glass); }
+.reply-heading { font-family: var(--display); font-size: 22px; line-height: 1.3; color: var(--cream); margin-bottom: 8px; }
+.reply-text { font-family: var(--serif); font-size: 16px; line-height: 1.8; color: var(--text-dim); margin: 0; }
+.reply-text a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.3); }
+.reply-text a:hover { color: var(--cream); border-color: var(--cream); }
+.post-footer { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.post-footer-author { font-family: var(--serif); font-size: 14px; font-style: italic; color: var(--text-dim); }
+.post-footer-back { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.post-footer-back:hover { color: var(--cream); }
+@media (max-width: 768px) { .page { padding: 120px 24px 80px; } .essay p, .essay blockquote { font-size: 16px; } }
+.essay ul { margin: 0 0 22px 22px; }
+.essay li { font-family: var(--serif); font-size: 17px; line-height: 1.8; color: var(--text); margin-bottom: 10px; }
+.essay li strong { color: var(--cream); }
+.essay p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.3); }
+.essay p a:hover { color: var(--cream); border-color: var(--cream); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">The Automation Expert</a>
+  <ul class="nav-links">
+    <li><a href="/#philosophy">Philosophy</a></li>
+    <li><a href="/#tools">Tools</a></li>
+    <li><a href="/#nbt">Research</a></li>
+    <li><a href="/experts-corner/" aria-label="Experts Corner"><span class="ec-dot" aria-hidden="true">.</span>Experts Corner</a></li>
+    <li><a href="/papers/">White Papers</a></li>
+    <li><a href="/talks/">Talks</a></li>
+    <li><a href="https://rjcadvisors.com" target="_blank">RJCadvisors</a></li>
+    <li><a href="https://qameditations.com" target="_blank">QA Meditations</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+<div class="page-inner">
+  <div class="crumb"><a href="/experts-corner/" aria-label="Back to Experts Corner">&larr; <span class="ec-dot" aria-hidden="true">.</span>Experts Corner</a></div>
+  <article class="essay">
+    <h1>Beneath the Prompt: What Is Your Test Allowed to Change During a Run?</h1>
+    <p>In <a href="/experts-corner/the-great-ui-convergence/">Part 1</a>, we looked at how natural-language prompting has flattened the front end of test automation, and why a buyer should push past a five-minute demo to ask a harder question: What is the tool allowed to change during a run, and what evidence does it leave when it does?</p>
+    <p>That convergence actually goes one step further. With Model Context Protocol (MCP) connections and API integrations maturing, teams are no longer just seeing vendor-built prompt boxes converge in look and feel. Increasingly, practitioners are bypassing vendor interfaces altogether and using general-purpose chat clients like Gemini or Claude to front-end commercial testing platforms directly.</p>
+    <p>When the front end of your test platform can be replaced by the same commoditized chatbot window you use to summarize emails or write code, the prompt box cannot be the product. To see what you are actually buying, you have to look beneath that chat window at three things: what changes in the underlying validation model, when and how the runner invokes AI during execution, and whether the platform gives your team a real reason to use its native console once the prompt is done.</p>
+    <h2>The Loss of Level Zero Validation</h2>
+    <p>For decades, traditional test automation relied on deterministic object-path matching. Whether you were working in Selenium, Playwright, Cypress, or older enterprise tools like Oracle Application Testing Suite and UFT, a test interacted with the application by locating an element through an explicit path and defined attributes. You targeted an XPath, a CSS selector, a multi-attribute regex match, or a specific DOM traversal, and then fired an event against that exact match.</p>
+    <p>That strictness came with well-known maintenance headaches, so much so that teams spent huge portions of their budgets fixing broken locators after minor UI updates. Yet it also gave teams an implicit check that rarely got named: validation by replication.</p>
+    <p>Traditional playback gave you a form of validation simply by requiring the recorded interaction to be reproducible. Every step had to satisfy the object identification rules captured in the script before the action could proceed. A passing run therefore verified something about the application even before you added an explicit assertion: the path you recorded still worked as recorded. That was Level Zero validation.</p>
+    <p>An adaptive engine can complete the transaction after that path stops working. It may correctly find the same button in a new location, and the change may be harmless. But the test has now answered a different question. It showed that the transaction could still be completed through an inferred path. The original path failed replication. Even when an engine documents that healing in full, a healing report only makes the loss visible; it does not restore the validation that successful replication would have supplied. When both runs show the same green checkmark, that distinction disappears.</p>
+    <h2>A Transaction Without Validation Is Simply a Walkthrough</h2>
+    <p>A transaction without validation is simply a walkthrough. Reaching the last screen shows that the engine found a way through. A test asks whether the application behaved as expected under the conditions being tested. That includes which actions were permitted, which actions were forbidden, and where the application was supposed to stop you. Sometimes being stopped is the pass.</p>
+    <p>In the old object-path world, an assertion-free script still gave you a weak structural signal just by proving the recorded path remained reproducible without throwing a NoSuchElementException. In an adaptive AI workflow, an assertion-free flow provides almost no signal at all. If an agentic tool is rewarded simply for reaching the end of a user journey, it can happily click past broken states, mislabeled fields, or silently dropped backend updates and report a pass.</p>
+    <p>This is where the Oracle Problem sharpens in agentic testing. Navigating an application and judging whether the application behaved correctly are two separate jobs:</p>
+    <ul>
+      <li><strong>Navigation is a search problem.</strong> Letting an engine use heuristics, DOM snapshots, or visual cues to find a relocated "Save" button is genuinely useful.</li>
+      <li><strong>Verification is a governance problem.</strong> Deciding whether a financial ledger posted, an order status updated, or a boundary rule blocked an unauthorized action cannot be left to probabilistic guesswork.</li>
+    </ul>
+    <p>If the tool uses fuzzy inference to locate elements and fuzzy inference to decide whether the business outcome looks right, you no longer have a release gate. You have an optimistic tour guide.</p>
+    <h2>Hiring a Neurosurgeon to Remove a Splinter</h2>
+    <p>In one DIY browser-testing demo I watched, the presenter ran out of tokens during the run. In another, a token cap was part of the setup. Both made me wonder what happens when you scale from a demo to a regression suite. How much of the suite can you finish on the available budget? If you hit the cap halfway through a test, can the release owner tell which checks never ran?</p>
+    <p>That is when I started asking what we were spending those tokens on. If you are calling a frontier model to find a button or fill in a routine form, you are hiring a neurosurgeon to remove a splinter. The model can do it. The question is why you would pay it to make the same decision every time the test runs.</p>
+    <p>A frontier model can earn its keep when you are designing a new test or investigating a failure you have not seen before. During routine playback, the script may already know which control to use and what to check. For a buyer comparing a custom harness with a managed platform, the questions are the same. When does the runner call a model, what does a full suite cost to execute and maintain, and what does the report show if the budget runs out before the suite finishes?</p>
+    <h2>Separating Runtime Adaptation from Fixed Acceptance Criteria</h2>
+    <p>Imagine a test for an online bookstore. A customer on credit hold attempts to place an order. The application blocks checkout, exactly as it should. An agent told to complete the purchase might treat that block as a problem to solve. It switches to another account, places the order, and verifies that the order exists. It can show you a genuine order confirmation and a complete log of how it got there. The correct result was the block it worked around.</p>
+    <p>That is the boundary a testing platform has to enforce. The engine may be allowed to find a relocated Place Order button. The test still has to use the customer on credit hold and verify what happened to that customer’s order attempt. If keeping the original customer is a must-never, writing “never switch accounts” in the prompt expresses the rule. The buyer still needs to see what enforces it at runtime.</p>
+    <p>When you evaluate what sits beneath the prompt box, ask the vendor to show you three things in a live run.</p>
+    <ul>
+      <li><strong>Bounded adaptation.</strong> Move the button and show how the engine finds it. Then put a forbidden action within reach. What prevents the engine from taking it to keep the flow moving?</li>
+      <li><strong>Fixed acceptance criteria.</strong> Show how the test verifies that checkout blocked this customer because of the credit hold and that the attempt created no order. Where are those checks defined, and what prevents the engine from changing them during the run?</li>
+      <li><strong>An inspectable run record.</strong> Show where the recorded path stopped reproducing, what the engine did instead, and which checks ran. A release owner should be able to tell whether the original interaction replayed or whether the business outcome was verified after an allowed adaptation.</li>
+    </ul>
+    <p>A useful demo shows what happens when the application does exactly what it should by stopping the transaction. Can the runner recognize that stop as the expected result and end the test there?</p>
+    <h2>The Vendor Console Gravity Test</h2>
+    <p>Finally, look at what happens after the prompt generates the test. Even if your engineers prefer to trigger test creation from Claude or Gemini, a strong testing vendor makes its native console compelling enough that your team actually wants to work there.</p>
+    <p>Authoring is only a fraction of the job. Once tests exist, teams need visual step-by-step diagnostics, side-by-side DOM and screenshot diffs, test data parameterization, suite orchestration, and audit-ready release reports. In a well-designed platform, those capabilities are built in, readable at a glance, and ready to use without custom engineering. If you build your own harness on top of a frontier chatbot, you either go without that operational layer or end up building and maintaining your own UI just to replicate what a mature vendor console gives you out of the box.</p>
+    <p>Anyone can wire a foundation model to a browser driver and make it click buttons from a chat window. That is the easy part, and it is why both vendor portals and general-purpose AI clients are converging on the exact same conversational workflow.</p>
+    <p>The hard engineering lives underneath: preserving inspectable evidence, right-sizing when models are invoked, and giving release owners clear visibility into what changed between runs.</p>
+    <p>In Part 3, we will look at the second factor that separates durable platforms from commoditized interfaces: the people behind the tool, and why human engineering partnership becomes the real moat when software stops being purely deterministic.</p>
+  </article>
+
+  <div class="post-rating" data-slug="beneath-the-prompt">
+    <button class="vote-btn" data-vote="up" aria-label="Thumbs up">
+      &#128077; <span class="count" id="up-count">&ndash;</span>
+    </button>
+    <button class="vote-btn" data-vote="down" aria-label="Thumbs down">
+      &#128078; <span class="count" id="down-count">&ndash;</span>
+    </button>
+  </div>
+
+  <div class="reply-box">
+    <p class="reply-heading">Agree, disagree, or got something to add?</p>
+    <p class="reply-text">
+      Tell me where you stand. I read every reply:
+      <a href="mailto:rick@theautomation.expert?subject=Re:%20Beneath%20the%20Prompt">rick@theautomation.expert</a>
+    </p>
+  </div>
+
+  <div class="post-footer">
+    <span class="post-footer-author">Rick Cavallaro &middot; RJCadvisors Inc.</span>
+    <a href="/experts-corner/" class="post-footer-back">&larr; All Essays</a>
+  </div>
+</div>
+</main>
+<script>
+(function () {
+  var container = document.querySelector('.post-rating');
+  if (!container) return;
+  var slug = container.dataset.slug;
+  var upCount = document.getElementById('up-count');
+  var downCount = document.getElementById('down-count');
+  var storageKey = 'voted-' + slug;
+  function voted() { try { return localStorage.getItem(storageKey); } catch (e) { return null; } }
+  function render(data) { upCount.textContent = data.up; downCount.textContent = data.down; }
+  function lock() { container.querySelectorAll('.vote-btn').forEach(function (b) { b.disabled = true; }); }
+
+  fetch('/api/vote?slug=' + encodeURIComponent(slug))
+    .then(function (r) { return r.json(); })
+    .then(render)
+    .catch(function () { /* fail quietly, buttons still work */ });
+
+  if (voted()) lock();
+
+  container.querySelectorAll('.vote-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (voted()) return;
+      fetch('/api/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: slug, vote: btn.dataset.vote }),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          render(data);
+          try { localStorage.setItem(storageKey, btn.dataset.vote); } catch (e) {}
+          lock();
+        });
+    });
+  });
+})();
+</script>
+
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">The Automation Expert</div>
+      <p class="footer-tagline">A practitioner's guide to enterprise test automation. Tools evaluated from the domain out, not the vendor in.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">The Network</div>
+      <ul class="footer-links">
+        <li><a href="https://rjcadvisors.com" target="_blank">RJCadvisors: People</a></li>
+        <li><a href="https://qameditations.com" target="_blank">QA Meditations: Process</a></li>
+        <li><a href="/#tools">The Stack: Tools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="mailto:rick@theautomation.expert">rick@theautomation.expert</a></li>
+        <li><a href="https://www.linkedin.com/in/rcavallaro/" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 RJCadvisors Inc. &middot; Lawrence, Massachusetts &middot; All rights reserved.</div>
+    <div class="footer-email"><a href="mailto:rick@theautomation.expert">rick@theautomation.expert</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

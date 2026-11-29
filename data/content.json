@@ -1,5 +1,13 @@
 [
   {
+    "type": "Essay",
+    "title": "Beneath the Prompt: What Is Your Test Allowed to Change During a Run?",
+    "date": "2026-11-28",
+    "blurb": "When the front end of your test platform can be replaced by the same chatbot window you use to summarize emails or write code, the prompt box cannot be the product.",
+    "url": "/experts-corner/beneath-the-prompt/",
+    "cta": "Read the essay"
+  },
+  {
     "type": "White Paper",
     "title": "From High-Speed Idiot to High-Speed Yes-Man",
     "date": "2026-11-24",
