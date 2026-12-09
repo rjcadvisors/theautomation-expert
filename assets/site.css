@@ -81,6 +81,8 @@ nav {
 }
 .nav-links a:hover { color: var(--accent); }
 .nav-brand { white-space: nowrap; }
+.nav-brand { display: inline-flex; align-items: center; gap: 12px; }
+.nav-logo { height: 38px; width: auto; display: block; }
 .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 9px; background: none; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .nav-toggle span { display: block; height: 2px; background: var(--accent); }
 @media (max-width: 1180px) {
