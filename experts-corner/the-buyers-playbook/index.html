@@ -115,6 +115,17 @@
     </div>
     <p>Natural-language prompting is here to stay, and faster authoring is genuinely good news for quality teams. The mistake is letting a shared text box decide a six-figure architecture and partnership decision. Look past the first green checkmark, verify what sits beneath the prompt, and choose the team you trust to stand beside you when the release is on the line.</p>
   </article>
+  <!-- SERIES:START -->
+  <div class="series-nav">
+    <div class="series-label">This post is part of a series</div>
+    <ol>
+      <li>1. <a href="/experts-corner/the-great-ui-convergence/">The Great UI Convergence: What a Five-Minute Test Demo Can Prove</a></li>
+      <li>2. <a href="/experts-corner/beneath-the-prompt/">Beneath the Prompt: What Is Your Test Allowed to Change During a Run?</a></li>
+      <li>3. <a href="/experts-corner/the-human-moat/">The Human Moat: Why the People Behind the Tool Are the Real Differentiator</a></li>
+      <li class="here">4. The New Buyer’s Playbook: Auditing Vendor DNA in the AI Era (you are here)</li>
+    </ol>
+  </div>
+  <!-- SERIES:END -->
 
   <div class="post-rating" data-slug="the-buyers-playbook">
     <button class="vote-btn" data-vote="up" aria-label="Thumbs up">
@@ -132,6 +143,35 @@
       <a href="mailto:rick@theautomation.expert?subject=Re:%20The%20New%20Buyers%20Playbook">rick@theautomation.expert</a>
     </p>
   </div>
+
+  <div class="subscribe-box" id="subscribe">
+    <p class="subscribe-heading">Notify me of new posts</p>
+    <p class="subscribe-text">Get an email when a new Automation Expert essay or white paper goes up. No spam, unsubscribe anytime.</p>
+    <form class="subscribe-form" action="https://formspree.io/f/xwvdlbyw" method="POST">
+      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+      <input type="hidden" name="source" value="theautomation.expert">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="subscribe-msg" role="status" aria-live="polite"></p>
+  </div>
+  <script>
+  (function () {
+    var form = document.querySelector('.subscribe-form');
+    if (!form) return;
+    var msg = document.querySelector('.subscribe-msg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button');
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (r.ok) { form.reset(); msg.textContent = 'Thanks. You are on the list.'; }
+          else { msg.textContent = 'Something went wrong. Please try again, or email rick@theautomation.expert.'; btn.disabled = false; }
+        })
+        .catch(function () { msg.textContent = 'Something went wrong. Please try again, or email rick@theautomation.expert.'; btn.disabled = false; });
+    });
+  })();
+  </script>
 
   <div class="post-footer">
     <span class="post-footer-author">Rick Cavallaro &middot; RJCadvisors Inc.</span>

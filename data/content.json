@@ -5,7 +5,9 @@
     "date": "2026-12-18",
     "blurb": "Scoring vendors on plain-English authoring or AI self-healing tells you very little about how a platform will behave six months after rollout.",
     "url": "/experts-corner/the-buyers-playbook/",
-    "cta": "Read the essay"
+    "cta": "Read the essay",
+    "series": "experts-corner",
+    "part": 4
   },
   {
     "type": "Essay",
@@ -13,7 +15,9 @@
     "date": "2026-12-18",
     "blurb": "Once software stops being purely deterministic, the defining differentiator between vendors is no longer a feature checkbox on a landing page.",
     "url": "/experts-corner/the-human-moat/",
-    "cta": "Read the essay"
+    "cta": "Read the essay",
+    "series": "experts-corner",
+    "part": 3
   },
   {
     "type": "Essay",
@@ -21,7 +25,9 @@
     "date": "2026-11-28",
     "blurb": "When the front end of your test platform can be replaced by the same chatbot window you use to summarize emails or write code, the prompt box cannot be the product.",
     "url": "/experts-corner/beneath-the-prompt/",
-    "cta": "Read the essay"
+    "cta": "Read the essay",
+    "series": "experts-corner",
+    "part": 2
   },
   {
     "type": "White Paper",
@@ -37,7 +43,9 @@
     "date": "2026-11-22",
     "blurb": "That convergence is useful, and it creates a blind spot for buyers. Time to first green tells you how quickly you got a check running.",
     "url": "/experts-corner/the-great-ui-convergence/",
-    "cta": "Read the essay"
+    "cta": "Read the essay",
+    "series": "experts-corner",
+    "part": 1
   },
   {
     "type": "Talk",

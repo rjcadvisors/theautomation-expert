@@ -19,3 +19,20 @@ if (!re.test(html)) { console.error('LATEST markers not found in index.html'); p
 html = html.replace(re, `<!-- LATEST:START -->\n${cards}\n      <!-- LATEST:END -->`);
 fs.writeFileSync(file, html);
 console.log('Latest cards:', newest.map((n) => n.title).join(' | '));
+
+// Series index: rewrites the SERIES block on each essay page that belongs to a series.
+const seriesItems = items.filter((i) => i.series).sort((a, b) => a.part - b.part);
+const bySeries = {};
+seriesItems.forEach((i) => { (bySeries[i.series] = bySeries[i.series] || []).push(i); });
+const sre = /<!-- SERIES:START -->[\s\S]*?<!-- SERIES:END -->/;
+seriesItems.forEach((cur) => {
+  const f = path.join(root, cur.url.replace(/^\//, ''), 'index.html');
+  let h = fs.readFileSync(f, 'utf8');
+  if (!sre.test(h)) { console.error('SERIES markers not found in ' + f); process.exit(1); }
+  const lis = bySeries[cur.series].map((i) => i === cur
+    ? `      <li class="here">${i.part}. ${esc(i.title)} (you are here)</li>`
+    : `      <li>${i.part}. <a href="${esc(i.url)}">${esc(i.title)}</a></li>`).join('\n');
+  const block = `<!-- SERIES:START -->\n  <div class="series-nav">\n    <div class="series-label">This post is part of a series</div>\n    <ol>\n${lis}\n    </ol>\n  </div>\n  <!-- SERIES:END -->`;
+  fs.writeFileSync(f, h.replace(sre, block));
+});
+console.log('Series pages updated:', seriesItems.length);

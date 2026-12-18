@@ -93,6 +93,17 @@
     <p>When the user interface of every tool converges on a natural-language text box, the software on the surface starts to look interchangeable. The humans behind the curtain never are.</p>
     <p>In <a href="/experts-corner/the-buyers-playbook/">Part 4</a>, we will bring all three threads together, interface convergence, architectural governance, and human partnership, into a practical buyer&rsquo;s playbook for evaluating AI test automation without getting fooled by the demo.</p>
   </article>
+  <!-- SERIES:START -->
+  <div class="series-nav">
+    <div class="series-label">This post is part of a series</div>
+    <ol>
+      <li>1. <a href="/experts-corner/the-great-ui-convergence/">The Great UI Convergence: What a Five-Minute Test Demo Can Prove</a></li>
+      <li>2. <a href="/experts-corner/beneath-the-prompt/">Beneath the Prompt: What Is Your Test Allowed to Change During a Run?</a></li>
+      <li class="here">3. The Human Moat: Why the People Behind the Tool Are the Real Differentiator (you are here)</li>
+      <li>4. <a href="/experts-corner/the-buyers-playbook/">The New Buyer’s Playbook: Auditing Vendor DNA in the AI Era</a></li>
+    </ol>
+  </div>
+  <!-- SERIES:END -->
 
   <div class="post-rating" data-slug="the-human-moat">
     <button class="vote-btn" data-vote="up" aria-label="Thumbs up">
@@ -110,6 +121,35 @@
       <a href="mailto:rick@theautomation.expert?subject=Re:%20The%20Human%20Moat">rick@theautomation.expert</a>
     </p>
   </div>
+
+  <div class="subscribe-box" id="subscribe">
+    <p class="subscribe-heading">Notify me of new posts</p>
+    <p class="subscribe-text">Get an email when a new Automation Expert essay or white paper goes up. No spam, unsubscribe anytime.</p>
+    <form class="subscribe-form" action="https://formspree.io/f/xwvdlbyw" method="POST">
+      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+      <input type="hidden" name="source" value="theautomation.expert">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="subscribe-msg" role="status" aria-live="polite"></p>
+  </div>
+  <script>
+  (function () {
+    var form = document.querySelector('.subscribe-form');
+    if (!form) return;
+    var msg = document.querySelector('.subscribe-msg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button');
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (r.ok) { form.reset(); msg.textContent = 'Thanks. You are on the list.'; }
+          else { msg.textContent = 'Something went wrong. Please try again, or email rick@theautomation.expert.'; btn.disabled = false; }
+        })
+        .catch(function () { msg.textContent = 'Something went wrong. Please try again, or email rick@theautomation.expert.'; btn.disabled = false; });
+    });
+  })();
+  </script>
 
   <div class="post-footer">
     <span class="post-footer-author">Rick Cavallaro &middot; RJCadvisors Inc.</span>

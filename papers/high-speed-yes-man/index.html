@@ -135,6 +135,35 @@
     </p>
   </div>
 
+  <div class="subscribe-box" id="subscribe">
+    <p class="subscribe-heading">Notify me of new posts</p>
+    <p class="subscribe-text">Get an email when a new Automation Expert essay or white paper goes up. No spam, unsubscribe anytime.</p>
+    <form class="subscribe-form" action="https://formspree.io/f/xwvdlbyw" method="POST">
+      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+      <input type="hidden" name="source" value="theautomation.expert">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="subscribe-msg" role="status" aria-live="polite"></p>
+  </div>
+  <script>
+  (function () {
+    var form = document.querySelector('.subscribe-form');
+    if (!form) return;
+    var msg = document.querySelector('.subscribe-msg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button');
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (r.ok) { form.reset(); msg.textContent = 'Thanks. You are on the list.'; }
+          else { msg.textContent = 'Something went wrong. Please try again, or email rick@theautomation.expert.'; btn.disabled = false; }
+        })
+        .catch(function () { msg.textContent = 'Something went wrong. Please try again, or email rick@theautomation.expert.'; btn.disabled = false; });
+    });
+  })();
+  </script>
+
   <div class="post-footer">
     <span class="post-footer-author">Rick Cavallaro &middot; RJCadvisors Inc.</span>
     <a href="/papers/" class="post-footer-back">&larr; All White Papers</a>
