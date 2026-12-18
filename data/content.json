@@ -1,6 +1,14 @@
 [
   {
     "type": "Essay",
+    "title": "The New Buyer’s Playbook: Auditing Vendor DNA in the AI Era",
+    "date": "2026-12-18",
+    "blurb": "Scoring vendors on plain-English authoring or AI self-healing tells you very little about how a platform will behave six months after rollout.",
+    "url": "/experts-corner/the-buyers-playbook/",
+    "cta": "Read the essay"
+  },
+  {
+    "type": "Essay",
     "title": "The Human Moat: Why the People Behind the Tool Are the Real Differentiator",
     "date": "2026-12-18",
     "blurb": "Once software stops being purely deterministic, the defining differentiator between vendors is no longer a feature checkbox on a landing page.",

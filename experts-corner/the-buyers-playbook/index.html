@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New Buyer’s Playbook: Auditing Vendor DNA in the AI Era | The Automation Expert</title>
+<meta name="description" content="A repeatable evaluation playbook for AI test automation: paired proof-of-concept runs, one operating ledger, the console gravity test, and an audit of the people behind the tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.page { padding: 150px 48px 100px; background: linear-gradient(180deg, var(--forest-dark) 0%, #0a1a0f 100%); min-height: 70vh; }
+.page-inner { max-width: 720px; margin: 0 auto; }
+.crumb { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 28px; }
+.crumb a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.3); padding-bottom: 2px; }
+.crumb a:hover { color: var(--cream); border-color: var(--cream); }
+.essay h1 { font-family: var(--display); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.2; color: var(--cream); margin-bottom: 36px; }
+.essay h2 { font-family: var(--display); font-size: 25px; line-height: 1.3; color: var(--cream); margin: 48px 0 16px; }
+.essay p { font-family: var(--serif); font-size: 17px; line-height: 1.8; color: var(--text); margin-bottom: 22px; }
+.essay p strong { color: var(--cream); }
+.essay blockquote { border-left: 2px solid var(--accent); padding: 4px 0 4px 22px; margin: 8px 0 26px; font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.7; color: var(--cream-dim); }
+.essay code { font-family: var(--mono); font-size: 0.88em; color: var(--accent); background: rgba(200,168,75,0.08); padding: 1px 5px; border-radius: 3px; }
+.post-rating { display: flex; gap: 1rem; margin: 56px 0 0; }
+.vote-btn { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 1rem; font-family: var(--mono); font-size: 14px; color: var(--cream-dim); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.vote-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.vote-btn:disabled { opacity: 0.6; cursor: default; }
+.reply-box { margin-top: 28px; padding: 28px 28px 24px; border: 1px solid var(--border-card); border-radius: 6px; background: var(--glass); }
+.reply-heading { font-family: var(--display); font-size: 22px; line-height: 1.3; color: var(--cream); margin-bottom: 8px; }
+.reply-text { font-family: var(--serif); font-size: 16px; line-height: 1.8; color: var(--text-dim); margin: 0; }
+.reply-text a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.3); }
+.reply-text a:hover { color: var(--cream); border-color: var(--cream); }
+.post-footer { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.post-footer-author { font-family: var(--serif); font-size: 14px; font-style: italic; color: var(--text-dim); }
+.post-footer-back { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.post-footer-back:hover { color: var(--cream); }
+@media (max-width: 768px) { .page { padding: 120px 24px 80px; } .essay p, .essay blockquote { font-size: 16px; } }
+.essay ul, .essay ol { margin: 0 0 22px 22px; }
+.essay li { font-family: var(--serif); font-size: 17px; line-height: 1.8; color: var(--text); margin-bottom: 10px; }
+.essay li strong { color: var(--cream); }
+.essay p a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.3); }
+.essay p a:hover { color: var(--cream); border-color: var(--cream); }
+.table-wrap { overflow-x: auto; margin: 8px 0 28px; }
+.scorecard { width: 100%; border-collapse: collapse; font-family: var(--serif); font-size: 16px; line-height: 1.6; }
+.scorecard th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--accent); }
+.scorecard td { padding: 14px; vertical-align: top; color: var(--text); border-bottom: 1px solid var(--border); }
+.scorecard td:first-child { width: 32%; color: var(--cream); }
+.essay em { color: var(--cream); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-brand">The Automation Expert</a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
+  <ul class="nav-links" onclick="if(event.target.closest('a')){this.closest('nav').classList.remove('open')}">
+    <li><a href="/#philosophy">Philosophy</a></li>
+    <li><a href="/#tools">Tools</a></li>
+    <li><a href="/#nbt">Research</a></li>
+    <li><a href="/experts-corner/" aria-label="Experts Corner"><span class="ec-dot" aria-hidden="true">.</span>Experts Corner</a></li>
+    <li><a href="/papers/">White Papers</a></li>
+    <li><a href="/talks/">Talks</a></li>
+    <li><a href="https://rjcadvisors.com" target="_blank">RJCadvisors</a></li>
+    <li><a href="https://qameditations.com" target="_blank">QA Meditations</a></li>
+  </ul>
+</nav>
+
+<main class="page">
+<div class="page-inner">
+  <div class="crumb"><a href="/experts-corner/" aria-label="Back to Experts Corner">&larr; <span class="ec-dot" aria-hidden="true">.</span>Experts Corner</a></div>
+  <article class="essay">
+    <h1>The New Buyer’s Playbook: Auditing Vendor DNA in the AI Era</h1>
+    <p>In the first three parts of this series, we moved from the surface of AI test automation down to the foundation.</p>
+    <p>In <a href="/experts-corner/the-great-ui-convergence/">Part 1</a>, we saw how natural-language prompting flattened the front end of test creation, making a five-minute happy-path demo a poor proxy for a release gate. In <a href="/experts-corner/beneath-the-prompt/">Part 2</a>, we looked beneath the prompt box at the loss of Level Zero validation, the boundary between bounded adaptation and fixed acceptance criteria, and the economics of model execution. In <a href="/experts-corner/the-human-moat/">Part 3</a>, we looked at the human moat: why practitioner-led engineering partnership matters more when software stops being purely deterministic.</p>
+    <p>Now it is time to turn all three threads into a concrete, repeatable evaluation playbook for QA leaders, architects, and executives buying or building test automation today.</p>
+    <h2>Retire the Old RFP Checklist</h2>
+    <p>Most enterprise RFP scorecards for test automation still award points for capabilities that have largely reached parity. Scoring vendors on plain-English authoring, AI-assisted self-healing, or test generation from user stories tells you very little about how a platform will behave six months after rollout.</p>
+    <p>Treat those capabilities as the starting line, not the differentiator. Your evaluation rubric should shift weight toward three things that cannot be faked in a scripted sales demo: <strong>runtime governance</strong>, <strong>apples-to-apples operating economics</strong>, and <strong>the caliber of the people standing behind the product</strong>.</p>
+    <h2>Step 1: Stress-Test the Architecture with a Paired Run</h2>
+    <p>Never evaluate an AI testing tool, or an internal DIY harness, solely on whether it can pass a clean workflow. Run a structured, paired proof of concept against a realistic slice of your application using the same acceptance criteria for every candidate.</p>
+    <ul>
+      <li><strong>Run the false-pass test:</strong> Take a critical business flow where the UI can display a success state while the underlying transaction fails. Use a known-good build and a deliberately broken build. A candidate earns credit only when it passes on the good build and fails specifically at the business-state assertion on the broken build, with inspectable expected and observed values.</li>
+      <li><strong>Test a negative boundary:</strong> Give the candidate a scenario where the right outcome is being stopped by the application, such as a user on credit hold or a role lacking permission. Move a button or alter a layout element to verify allowed adaptation, while placing an alternate path within reach. Confirm that the engine adapts to the layout shift without bypassing the business rule or switching context to force a green result.</li>
+      <li><strong>Inspect the audit trail:</strong> Ask each candidate to point directly to where the recorded path stopped reproducing, what inference or healing occurred, and which checks still ran. If a healing report obscures the difference between a clean deterministic replay and an adapted run, your release owners are flying blind.</li>
+    </ul>
+    <h2>Step 2: Put Frameworks and Platforms on the Same Ledger</h2>
+    <p>Because a chat client wired into an MCP server can look like a commercial SaaS console on day one, leadership often underestimates the operational divide between automating a framework and buying a managed platform.</p>
+    <p>Before comparing price tags, put every finalist on the same one-year operating ledger using identical assumptions for run volume, peak concurrency, and evidence retention:</p>
+    <ul>
+      <li><strong>For a framework-based setup:</strong> Account for the initial engineering hours to wire together execution, sharding, artifact storage, and reporting, plus the recurring staff time to maintain that pipeline. Factor in cloud runner spend, rerun overhead, and the direct token costs of whatever model tier executes or heals tests at runtime.</li>
+      <li><strong>For a managed platform:</strong> Price the subscription tier required for your actual workload, including any usage-based credits, alongside the internal labor your team still owns for test design, environment connectivity, data setup, and failure triage.</li>
+      <li><strong>Check budget-cap behavior:</strong> Ask every candidate, DIY or commercial, what happens when token or credit limits are reached mid-suite. Your reporting must clearly distinguish checks that passed, checks that failed, and checks that never ran.</li>
+    </ul>
+    <h2>Step 3: Apply the Console Gravity Test</h2>
+    <p>Even if your engineers prefer to initiate test authoring from Claude or Gemini, evaluate where your team will spend its time <em>after</em> the test exists.</p>
+    <p>Have a practitioner who did not write the test open a failed run in the tool&rsquo;s native interface. Can they read the step history, compare DOM or visual state changes, inspect network evidence, and understand why the assertion failed without digging through raw logs or rebuilding a dashboard on top of a chatbot? A platform earns its subscription when its post-prompt workflow saves more engineering hours than it costs.</p>
+    <h2>Step 4: Audit the People Before You Sign</h2>
+    <p>When you adopt an adaptive testing platform, you are not just licensing code; you are trusting a team to stand behind a partially probabilistic verification layer. Put the vendor&rsquo;s human bench through the same rigor you apply to their architecture:</p>
+    <ul>
+      <li><strong>Ask for their worst false-pass story:</strong> Invite the vendor&rsquo;s engineers to walk through a real scenario where their AI made the wrong inference or missed a defect, and explain what architectural guardrail they built afterward. Listen for practitioner candor rather than polished marketing copy.</li>
+      <li><strong>Watch how they handle your messiest workflow:</strong> Bring a multi-frame screen, an asynchronous state update, or a tricky enterprise data dependency to a live working session. Pay attention to whether their technical team asks sharp questions about acceptance criteria, state isolation, and testability.</li>
+      <li><strong>Confirm who stays after the sale:</strong> Clarify whether your team will have direct access to experienced automation engineers and product specialists when an edge case breaks during rollout, or whether you are handed off to a scripted Tier-1 support queue.</li>
+    </ul>
+    <h2>The Scorecard That Matters</h2>
+    <p>If you want a simple summary to bring to your next tool evaluation review, replace the standard feature checklist with four direct questions:</p>
+    <div class="table-wrap">
+    <table class="scorecard">
+      <thead><tr><th>Evaluation Pillar</th><th>Question to Prove in the POC</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Release-Gate Integrity</strong></td><td>Can it catch a realistic false pass on a broken build and prove it with inspectable evidence?</td></tr>
+        <tr><td><strong>Bounded Autonomy</strong></td><td>When the UI shifts or a guardrail blocks the flow, does it enforce fixed business rules without routing around them?</td></tr>
+        <tr><td><strong>True Operating Cost</strong></td><td>At our real run volume and concurrency, what is the full one-year cost in licenses, infrastructure, model calls, and staff hours?</td></tr>
+        <tr><td><strong>Human Partnership</strong></td><td>When our hardest workflow breaks expectations, do we get candid, practitioner-level engineering support?</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Natural-language prompting is here to stay, and faster authoring is genuinely good news for quality teams. The mistake is letting a shared text box decide a six-figure architecture and partnership decision. Look past the first green checkmark, verify what sits beneath the prompt, and choose the team you trust to stand beside you when the release is on the line.</p>
+  </article>
+
+  <div class="post-rating" data-slug="the-buyers-playbook">
+    <button class="vote-btn" data-vote="up" aria-label="Thumbs up">
+      &#128077; <span class="count" id="up-count">&ndash;</span>
+    </button>
+    <button class="vote-btn" data-vote="down" aria-label="Thumbs down">
+      &#128078; <span class="count" id="down-count">&ndash;</span>
+    </button>
+  </div>
+
+  <div class="reply-box">
+    <p class="reply-heading">Agree, disagree, or got something to add?</p>
+    <p class="reply-text">
+      Tell me where you stand. I read every reply:
+      <a href="mailto:rick@theautomation.expert?subject=Re:%20The%20New%20Buyers%20Playbook">rick@theautomation.expert</a>
+    </p>
+  </div>
+
+  <div class="post-footer">
+    <span class="post-footer-author">Rick Cavallaro &middot; RJCadvisors Inc.</span>
+    <a href="/experts-corner/" class="post-footer-back">&larr; All Essays</a>
+  </div>
+</div>
+</main>
+<script>
+(function () {
+  var container = document.querySelector('.post-rating');
+  if (!container) return;
+  var slug = container.dataset.slug;
+  var upCount = document.getElementById('up-count');
+  var downCount = document.getElementById('down-count');
+  var storageKey = 'voted-' + slug;
+  function voted() { try { return localStorage.getItem(storageKey); } catch (e) { return null; } }
+  function render(data) { upCount.textContent = data.up; downCount.textContent = data.down; }
+  function lock() { container.querySelectorAll('.vote-btn').forEach(function (b) { b.disabled = true; }); }
+
+  fetch('/api/vote?slug=' + encodeURIComponent(slug))
+    .then(function (r) { return r.json(); })
+    .then(render)
+    .catch(function () { /* fail quietly, buttons still work */ });
+
+  if (voted()) lock();
+
+  container.querySelectorAll('.vote-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (voted()) return;
+      fetch('/api/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: slug, vote: btn.dataset.vote }),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          render(data);
+          try { localStorage.setItem(storageKey, btn.dataset.vote); } catch (e) {}
+          lock();
+        });
+    });
+  });
+})();
+</script>
+
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">The Automation Expert</div>
+      <p class="footer-tagline">A practitioner's guide to enterprise test automation. Tools evaluated from the domain out, not the vendor in.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">The Network</div>
+      <ul class="footer-links">
+        <li><a href="https://rjcadvisors.com" target="_blank">RJCadvisors: People</a></li>
+        <li><a href="https://qameditations.com" target="_blank">QA Meditations: Process</a></li>
+        <li><a href="/#tools">The Stack: Tools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="mailto:rick@theautomation.expert">rick@theautomation.expert</a></li>
+        <li><a href="https://www.linkedin.com/in/rcavallaro/" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 RJCadvisors Inc. &middot; Lawrence, Massachusetts &middot; All rights reserved.</div>
+    <div class="footer-email"><a href="mailto:rick@theautomation.expert">rick@theautomation.expert</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
