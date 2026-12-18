@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Automation Expert — Right Tool. Right Domain.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,6 +92,8 @@ nav {
 }
 .nav-links a:hover { color: var(--accent); }
 .nav-brand { white-space: nowrap; }
+.nav-brand { display: inline-flex; align-items: center; gap: 12px; }
+.nav-logo { height: 38px; width: auto; display: block; }
 .nav-toggle { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; padding: 9px; background: none; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .nav-toggle span { display: block; height: 2px; background: var(--accent); }
 @media (max-width: 1180px) {
@@ -658,7 +662,7 @@ footer {
 <body>
 
 <nav>
-  <a href="#" class="nav-brand">The Automation Expert</a>
+  <a href="#" class="nav-brand"><img src="/assets/logo-mark.png" alt="" class="nav-logo" width="44" height="38"><span>The Automation Expert</span></a>
   <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
   <ul class="nav-links" onclick="if(event.target.closest('a')){this.closest('nav').classList.remove('open')}">
     <li><a href="#philosophy">Philosophy</a></li>
